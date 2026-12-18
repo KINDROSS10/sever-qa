@@ -1,7 +1,7 @@
 <!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Прокат • Север</title>
 <meta name="description" content="Север — каталог автомобилей с подбором по марке и расчётом стоимости аренды.">
 <style>body{margin:5% auto;padding:0 4%;max-width:960px;background:#eff4f7;color:#16354a;font:18px Arial}header{color:#08766d;font-weight:bold;letter-spacing:3px}input,button,select{padding:10px;border:1px solid #aebec7;border-radius:6px;font:inherit}button{color:white;background:#096860;cursor:pointer}section{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:15px;margin:20px 0}article{padding:20px;background:white;border-radius:12px;border-top:5px solid #1b877e}footer{background:#16354a;color:white;padding:20px;border-radius:10px}output{display:block;margin-top:12px}h2{margin:0;font-size:23px}</style>
-<header>СЕВЕР / ПРОКАТ • 1.0</header><h1>Выберите автомобиль</h1>
+<header>СЕВЕР / ПРОКАТ • 1.1</header><h1>Выберите автомобиль</h1>
 <input id="search" aria-label="Марка" placeholder="Поиск по марке"> <button id="reset">Сбросить</button>
 <section></section><footer>Срок аренды <select aria-label="Дни"></select><output></output></footer>
 <script>
@@ -12,13 +12,13 @@ let picked;
 function cost(){document.querySelector('output').textContent=picked?picked[0]+' • '+days.value+' сут. • '+picked[1]*days.value+' ₽':'Автомобиль не выбран'}
 function list(){
  grid.replaceChildren();
- for(let car of cars.filter(c=>c[0].includes(field.value))){
+ for(let car of cars.filter(c=>c[0].toLowerCase().includes(field.value.trim().toLowerCase()))){
  let el=document.createElement('article');
  el.innerHTML='<h2>'+car[0]+'</h2><p>'+car[1]+' ₽ / сутки</p><button>Выбрать</button>';
  el.querySelector('button').onclick=()=>{picked=car;cost()};grid.append(el)}
  if(!grid.children.length)grid.textContent='Ничего не найдено'
 }
 field.oninput=list;days.onchange=cost;
-document.querySelector('#reset').onclick=()=>{field.value='';picked=null;list();cost()};
+document.querySelector('#reset').onclick=()=>{field.value='';picked=null;days.value=1;list();cost()};
 list();cost();
 </script></html>
